@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anant Pachori - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            background-color: #0d0d0d;
+            scroll-snap-type: y mandatory;
+        }
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        #content-container {
+            position: relative;
+            z-index: 10;
+            color: #e2e8f0;
+        }
+        #intro-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            scroll-snap-align: center;
+        }
+        #intro-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        #subtitle-text {
+            font-size: 1.25rem;
+            margin-top: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        .info-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            scroll-snap-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+        }
+        .info-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .contact-info-card {
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            list-style-type: disc;
+            text-align: left;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .contact-info-item .label {
+            font-weight: bold;
+        }
+        .nowrap-link {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-inter">
+
+    <div id="content-container">
+        <section id="intro-section">
+            <h1 id="intro-text" class="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight">Anant Pachori</h1>
+            <p id="subtitle-text" class="text-lg sm:text-xl md:text-2xl font-light mt-2">MBA(Marketing) student at IPS Academy, Indore</p>
+            <div class="contact-info-card mt-8 p-4 bg-gray-800 bg-opacity-70 rounded-xl shadow-lg">
+                <div class="contact-info-item">
+                    <span class="label">📧 Email:</span>
+                    <a href="mailto:anantpachoriii@gmail.com" class="text-blue-400 hover:underline">anantpachoriii@gmail.com</a>
+                </div>
+                <div class="contact-info-item">
+                    <span class="label">🔗 LinkedIn:</span>
+                    <a href="https://www.linkedin.com/in/anant-pachori-1361pp131" class="text-blue-400 hover:underline nowrap-link">www.linkedin.com/in/anant-pachori-1361pp131</a>
+                </div>
+                <div class="contact-info-item">
+                    <span class="label">📞 Contact no.:</span>
+                    <a href="tel:+918103667070" class="text-blue-400 hover:underline">+91-8103667070</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-8 w-8 text-white">
+                    <path d="M7 10l5 5 5-5H7z"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2 class="section-title">Educational Qualification</h2>
+            <ul>
+                <li><strong>Master of Business Administration (MBA) - Marketing Management</strong><br>IPS Academy, Indore, Madhya Pradesh (Expected Graduation: September 2026)</li>
+                <li><strong>Bachelor of Arts</strong><br>Shri Atal Bihari Vajpayee Govt. Arts & Commerce College, Indore, Madhya Pradesh (June 2020 - March 2023)</li>
+                <li><strong>Class 12 (PCM)</strong><br>Aditya Public School, Gadarwara, Madhya Pradesh (2020) - Percentage: 82.4%</li>
+                <li><strong>Class 10</strong><br>Aditya Public School, Gadarwara, Madhya Pradesh (2018) - Percentage: 70%</li>
+            </ul>
+        </section>
+
+        <section class="info-section">
+            <h2 class="section-title">Skills</h2>
+            <ul class="list-disc list-inside">
+                <li>MS Office Suite (Word, Excel, PowerPoint)</li>
+                <li>Strong Communication and interpersonal skills</li>
+                <li>Basic understanding of marketing concepts and sales techniques</li>
+                <li>Critical thinking and problem-solving abilities</li>
+                <li>Team player with adaptability to new challenges</li>
+            </ul>
+        </section>
+
+        <section class="info-section">
+            <h2 class="section-title">Certification</h2>
+            <ul>
+                <li><strong>Industry Readiness Program in Financial Services Marketing</strong><br>NSE Academy & IPS Academy (Nov 2024 - Dec 2024)</li>
+            </ul>
+        </section>
+
+        <section class="info-section">
+            <h2 class="section-title">Achievements and Extra Curriculars</h2>
+            <ul class="list-disc list-inside">
+                <li>Won Inter School Sports Competition in Kho-Kho.</li>
+                <li>Participant in State-level Mallakhamba Competition (2015).</li>
+                <li>Event Coordinator in Blossoms & Flames at IPS Academy.</li>
+                <li>Contributed to the International Management Conference at IPS Academy.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        let scene, camera, renderer, particles;
+        let mouseX = 0, mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+        let targetMouseX = 0, targetMouseY = 0;
+        const infoSections = document.querySelectorAll('.info-section');
+
+        window.onload = function() {
+            init();
+            animate();
+        };
+
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0d0d0d);
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 300;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            // Create the particle starfield
+            const particleCount = 5000;
+            const positions = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 1000;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 1000;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 1000;
+            }
+
+            const particleGeometry = new THREE.BufferGeometry();
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0x888888,
+                size: 1.5,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            particles = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particles);
+
+            // Event listeners
+            window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('mousemove', onDocumentMouseMove, false);
+            document.addEventListener('touchstart', onDocumentTouchStart, false);
+            document.addEventListener('touchmove', onDocumentTouchMove, false);
+            window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
+        function onWindowResize() {
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onDocumentMouseMove(event) {
+            targetMouseX = (event.clientX - windowHalfX) * 0.1;
+            targetMouseY = (event.clientY - windowHalfY) * 0.1;
+        }
+
+        function onDocumentTouchStart(event) {
+            if (event.touches.length === 1) {
+                event.preventDefault();
+                targetMouseX = (event.touches[0].pageX - windowHalfX) * 0.1;
+                targetMouseY = (event.touches[0].pageY - windowHalfY) * 0.1;
+            }
+        }
+
+        function onDocumentTouchMove(event) {
+            if (event.touches.length === 1) {
+                event.preventDefault();
+                targetMouseX = (event.touches[0].pageX - windowHalfX) * 0.1;
+                targetMouseY = (event.touches[0].pageY - windowHalfY) * 0.1;
+            }
+        }
+        
+        function onScroll() {
+            infoSections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    section.classList.add('visible');
+                } else {
+                    section.classList.remove('visible');
+                }
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Animate particles
+            const positions = particles.geometry.attributes.position.array;
+            for (let i = 0; i < positions.length; i += 3) {
+                positions[i + 2] += 3;
+
+                if (positions[i + 2] > 300) {
+                    positions[i + 2] = -1000;
+                }
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            // Smoothly interpolate mouse position
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+
+            // Animate camera to follow mouse position smoothly
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+    </script>
+</body>
+</html>
